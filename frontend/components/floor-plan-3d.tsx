@@ -143,12 +143,13 @@ export function FloorPlan3D() {
     stopTween.current = tween(1800, (t) => {
       setExplode(1 - t);
       setAngle(REST_ANGLE - 0.7 * (1 - t));
+      if (t === 1) setAuto(true);
     });
   }, [inView]);
 
   useEffect(() => () => stopTween.current(), []);
 
-  // Giro contínuo, só quando o visitante pede e a planta está visível.
+  // Giro contínuo enquanto a planta está visível. Arrastar ou o botão de pausa interrompem.
   useEffect(() => {
     if (!auto || !inView || reduce) return;
     let raf = 0;

@@ -22,7 +22,7 @@
 
 | Recurso | O que faz |
 |---|---|
-| Hero imersivo | Foto em tela cheia com seletor de fachada e tipologias. Nada gira sozinho; ao rolar, a imagem se recolhe em moldura (CSS puro). |
+| Hero imersivo | Foto em tela cheia que percorre fachada e tipologias, com seletor e botão de pausa; ao rolar, a imagem se recolhe em moldura (CSS puro). |
 | Comparação de imóveis | Cobertura, Garden e Sky lado a lado, com área, suítes, vagas e diferenciais alinhados. |
 | Planta em 3D | Isométrica em SVG puro, calculada no cliente: monta-se ao entrar na tela, gira arrastando, separa os ambientes em camadas e mostra a área de cada cômodo. Só é baixada quando está perto da tela. |
 | Comodidades | Trilho com rolagem nativa: toque, trackpad, teclado e botões. |
@@ -38,7 +38,7 @@
 | Framework | Next.js 16.3 (Turbopack), React 19 |
 | Linguagem | TypeScript 5 |
 | Estilo | Tailwind CSS 4 com tokens semânticos em `app/globals.css` |
-| Interação | CSS nativo (scroll-driven, `@starting-style`), `<dialog>` e `<details>`. Sem biblioteca de animação ou de componentes |
+| Interação | CSS nativo (scroll-driven, `@starting-style`) e um `IntersectionObserver` em `components/motion.tsx` para as entradas, `<dialog>` e `<details>`. Sem biblioteca de animação ou de componentes |
 | Tipografia | Manrope (`next/font`) |
 | Imagens | `next/image` (AVIF/WebP), fotos do Unsplash |
 | Hospedagem | Vercel |

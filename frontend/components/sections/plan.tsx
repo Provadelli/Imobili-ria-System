@@ -3,7 +3,7 @@ import { PlanLoader } from "@/components/plan-loader";
 
 export function Plan() {
   return (
-    <section id="planta" aria-labelledby="planta-title" className="on-dark section bg-ink">
+    <section id="planta" aria-labelledby="planta-title" className="on-dark unfold section bg-ink">
       <div className="shell">
         <SectionHeading
           id="planta-title"

@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/site-header";
+import { Motion } from "@/components/motion";
 import { SiteFooter } from "@/components/site-footer";
 import { Hero } from "@/components/sections/hero";
 import { Facts } from "@/components/sections/facts";
@@ -28,6 +29,7 @@ export default function Home() {
         <Contact />
       </main>
       <SiteFooter />
+      <Motion />
     </>
   );
 }

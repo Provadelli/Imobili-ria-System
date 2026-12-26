@@ -116,7 +116,7 @@ export function Contact() {
   });
 
   return (
-    <section id="contato" aria-labelledby="contato-title" className="on-dark section bg-ink">
+    <section id="contato" aria-labelledby="contato-title" className="on-dark unfold section bg-ink">
       <div className="shell grid gap-x-16 gap-y-14 lg:grid-cols-[5fr_7fr]">
         <div>
           <SectionHeading
@@ -128,7 +128,7 @@ export function Contact() {
             }
             lead="Um consultor retorna em até um dia útil para agendar sua visita ao decorado, presencial ou por vídeo."
           />
-          <ul className="mt-8">
+          <ul data-reveal className="mt-8 [--i:3]">
             <li>
               <a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`} className={contactLink}>
                 {site.phone}
@@ -148,7 +148,7 @@ export function Contact() {
           </ul>
         </div>
 
-        <div>
+        <div data-reveal>
           {url && (
             <div className="rise-in">
               <h3 ref={doneRef} tabIndex={-1} className="text-title outline-none">

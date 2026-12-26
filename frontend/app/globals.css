@@ -346,19 +346,241 @@
     linear-gradient(to right, rgb(23 17 14 / 0.62), transparent 68%);
 }
 
-/* Ao rolar, a imagem de tela cheia se recolhe em uma moldura. */
-@supports (animation-timeline: scroll()) {
+.hero-slide {
+  opacity: 0;
+}
+.hero-slide[data-state="previous"] {
+  z-index: 1;
+  opacity: 1;
+}
+.hero-slide[data-state="shown"] {
+  z-index: 2;
+  opacity: 1;
+}
+.hero-progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: currentColor;
+  opacity: 0.45;
+  transform-origin: left;
+  animation: grow-x 7s linear both;
+}
+.hero-progress[data-hold] {
+  animation-play-state: paused;
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Máscara de palavra ou letra: o texto sobe de trás de uma linha. */
+.word {
+  display: inline-block;
+  overflow-x: visible;
+  overflow-y: clip;
+  padding-block: 0.16em;
+  margin-block: -0.16em;
+  vertical-align: bottom;
+}
+.word > span {
+  display: inline-block;
+}
+
+/* ---------- Movimento ----------
+ * Tudo aqui dentro só existe para quem não pediu movimento reduzido.
+ * Só transform, opacity e clip-path: nada desloca o layout.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide[data-state="shown"]:not([data-first]) {
+    animation: wipe-in 1.3s cubic-bezier(0.7, 0, 0.15, 1) both;
+  }
+  .hero-slide:not([data-state="idle"]) img {
+    animation: drift 9s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+  .hero-copy .word > span {
+    animation: word-up 1s var(--ease-spring) both;
+    animation-delay: calc(var(--i) * 55ms);
+  }
+  .hero-rise {
+    animation: rise-in 0.9s var(--ease-spring) both;
+    animation-delay: calc(350ms + var(--i, 0) * 120ms);
+  }
+
+  /* Entrada das seções (components/motion.tsx) */
+  [data-motion] {
+    --delay: calc(var(--i, 0) * 90ms);
+  }
+  [data-motion="in"],
+  [data-motion="in"] em {
+    transition:
+      opacity 0.8s ease-out var(--delay),
+      transform 1.1s var(--ease-spring) var(--delay);
+  }
+  [data-motion="in"] em {
+    --delay: 160ms;
+  }
+  [data-motion="wait"]:is([data-reveal="true"], [data-reveal="side"]) {
+    opacity: 0;
+    transform: translateY(2.75rem);
+  }
+  [data-motion="wait"][data-reveal="side"] {
+    transform: translateX(6rem);
+  }
+  [data-motion="wait"] em {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+
+  /* Foto que se descobre de baixo para cima */
+  [data-reveal="media"] > * {
+    clip-path: inset(0 round var(--radius-media));
+  }
+  [data-motion="wait"][data-reveal="media"] > * {
+    clip-path: inset(100% 0 0 round var(--radius-media));
+  }
+  [data-motion="in"][data-reveal="media"] > * {
+    transition: clip-path 1.3s cubic-bezier(0.7, 0, 0.15, 1) calc(var(--i, 0) * 140ms);
+  }
+
+  /* Algarismos que rolam até o valor */
+  .digit::before {
+    transition: transform 1.8s cubic-bezier(0.2, 0.8, 0.15, 1) calc(var(--i, 0) * 90ms + var(--d) * 120ms);
+  }
+  [data-motion="wait"] .digit::before {
+    transform: none;
+    transition: none;
+  }
+
+  /* Filete que se desenha */
+  .rule::before {
+    transition: transform 1.2s cubic-bezier(0.7, 0, 0.15, 1) calc(var(--i, 0) * 160ms);
+  }
+  .rule[data-motion="wait"]::before {
+    transform: scaleX(0);
+  }
+
+  /* Mapa: anéis se abrem, rotas saem do centro, pontos surgem na ordem do tempo */
+  .ring-draw {
+    transform-origin: 50px 50px;
+    transition: transform 1.3s var(--ease-spring) calc(var(--min) * 40ms);
+  }
+  .route {
+    stroke-dasharray: 1;
+    transition: stroke-dashoffset 1s ease-out calc(500ms + var(--min) * 50ms);
+  }
+  .map-point {
+    transition:
+      opacity 0.5s calc(1000ms + var(--min) * 60ms),
+      scale 0.7s var(--ease-spring) calc(1000ms + var(--min) * 60ms);
+  }
+  [data-motion="wait"] .ring-draw {
+    transform: scale(0);
+  }
+  [data-motion="wait"] .route {
+    stroke-dashoffset: 1;
+  }
+  [data-motion="wait"] .map-point {
+    opacity: 0;
+    scale: 0.5;
+  }
+  [data-motion="in"] .map-pulse {
+    animation: pulse 1.6s ease-out 1.2s 3 both;
+  }
+
+  .wordmark .word > span {
+    transition: transform 1.2s var(--ease-spring) calc(var(--i) * 70ms);
+  }
+  .wordmark[data-motion="wait"] .word > span {
+    transform: translateY(125%);
+  }
+
+  @media (hover: hover) {
+    .zoom {
+      transition: transform 1.2s var(--ease-spring);
+    }
+    .group:hover .zoom {
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* Movimento ligado à rolagem. Onde não há suporte, a página fica parada e completa. */
+@supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .hero-frame {
       animation: hero-frame linear both;
-      animation-timeline: scroll();
+      animation-timeline: scroll(root);
       animation-range: 0 90vh;
     }
     .hero-media {
       animation: hero-media linear both;
-      animation-timeline: scroll();
+      animation-timeline: scroll(root);
       animation-range: 0 100vh;
     }
+    .hero-copy {
+      animation: hero-copy linear both;
+      animation-timeline: scroll(root);
+      animation-range: 20vh 90vh;
+    }
+    .unfold {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75vh;
+    }
+    .expand {
+      animation: expand linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+    .parallax {
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+    .rail-media {
+      animation: rail-media linear both;
+      animation-timeline: view(inline);
+    }
+    .reading {
+      view-timeline: --reading block;
+    }
+    .reading > span {
+      --start: calc(18% + var(--i) / var(--words) * 34%);
+      animation: light-up linear both;
+      animation-timeline: --reading;
+      animation-range: cover var(--start) cover calc(var(--start) + 6%);
+    }
+  }
+}
+
+@keyframes wipe-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes drift {
+  from {
+    transform: scale(1.14);
+  }
+}
+@keyframes word-up {
+  from {
+    transform: translateY(125%);
+  }
+}
+@keyframes pulse {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(5);
   }
 }
 @keyframes hero-frame {
@@ -371,7 +593,106 @@
 }
 @keyframes hero-media {
   to {
-    transform: scale(1.08);
+    transform: translateY(12%) scale(1.06);
+  }
+}
+@keyframes hero-copy {
+  to {
+    opacity: 0;
+    transform: translateY(-5rem);
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 calc(var(--gutter) * 1.5) round 2.5rem 2.5rem 0 0);
+  }
+  to {
+    clip-path: inset(0 0 round 0 0 0 0);
+  }
+}
+@keyframes expand {
+  from {
+    clip-path: inset(6% 16% round 1.75rem);
+  }
+  to {
+    clip-path: inset(0% 0% round 0rem);
+  }
+}
+@keyframes parallax {
+  from {
+    transform: translateY(-6%);
+  }
+  to {
+    transform: translateY(6%);
+  }
+}
+@keyframes rail-media {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+@keyframes light-up {
+  from {
+    color: var(--field);
+  }
+}
+
+/* ---------- Peças das seções ---------- */
+
+.digit {
+  display: inline-block;
+  height: 1lh;
+  overflow: clip;
+}
+.digit::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  display: block;
+  white-space: pre;
+  transform: translateY(calc(var(--digit) * -1lh));
+}
+.rule::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--fg);
+  transform-origin: left;
+}
+.wordmark {
+  font-size: min(17vw, 15rem);
+  font-weight: 600;
+  line-height: 1;
+}
+.map-pulse {
+  opacity: 0;
+}
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 1rem 0.5rem;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s var(--ease-spring);
+}
+.nav-link:hover::after {
+  transform: none;
+  transform-origin: left;
+}
+
+@media print {
+  [data-motion],
+  [data-motion] * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }
 
