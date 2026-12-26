@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { SectionHeading } from "@/components/section-heading";
 import { services } from "@/lib/content";
 
@@ -15,8 +16,13 @@ export function Services() {
           lead="Três frentes de atendimento, com um consultor responsável por todo o processo."
         />
         <ul className="after-heading grid gap-x-8 gap-y-10 md:grid-cols-3 lg:gap-x-10">
-          {services.map((service) => (
-            <li key={service.title} className="border-t border-fg pt-6">
+          {services.map((service, i) => (
+            <li
+              key={service.title}
+              data-reveal
+              style={{ "--i": i } as CSSProperties}
+              className="rule relative pt-6"
+            >
               <h3 className="text-headline">{service.title}</h3>
               <p className="mt-3 max-w-[44ch] text-fg-2">{service.description}</p>
             </li>

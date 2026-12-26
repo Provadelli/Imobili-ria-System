@@ -39,7 +39,7 @@ export function SiteHeader({ overHero = false }: { overHero?: boolean }) {
               <li key={link.href}>
                 <Link
                   href={`/${link.href}`}
-                  className="flex min-h-11 items-center px-4 text-[0.9375rem] font-medium transition-opacity hover:opacity-65"
+                  className="flex min-h-11 items-center px-4 nav-link text-[0.9375rem] font-medium"
                 >
                   {link.label}
                 </Link>

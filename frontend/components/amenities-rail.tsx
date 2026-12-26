@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
@@ -73,16 +73,23 @@ export function AmenitiesRail({ items }: { items: typeof amenities }) {
         aria-labelledby="experiencias-title"
         className="after-heading no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-(--rail) px-(--rail) [--rail:max(var(--gutter),calc((100%-var(--shell))/2))] focus-visible:-outline-offset-2 md:gap-6"
       >
-        {items.map((item) => (
-          <li key={item.title} className="w-[min(78vw,26rem)] shrink-0 snap-start">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-media bg-sand">
+        {items.map((item, i) => (
+          <li
+            key={item.title}
+            data-reveal="side"
+            style={{ "--i": i } as CSSProperties}
+            className="group w-[min(78vw,26rem)] shrink-0 snap-start"
+          >
+            <div className="rail-frame relative aspect-[4/5] overflow-clip rounded-media bg-sand">
+              <div className="rail-media absolute inset-y-0 -inset-x-[8%]">
               <Image
                 src={item.image}
                 alt={item.alt}
                 fill
-                sizes="(min-width: 540px) 26rem, 78vw"
-                className="object-cover"
+                sizes="(min-width: 540px) 30rem, 90vw"
+                className="zoom object-cover"
               />
+              </div>
             </div>
             <h3 className="mt-5 text-headline">{item.title}</h3>
             <p className="mt-1.5 max-w-[34ch] text-fg-2">{item.description}</p>

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { CookiePreferencesButton } from "@/components/cookie-preferences-button";
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from "@/components/social-icons";
@@ -16,11 +17,20 @@ const item =
 export function SiteFooter() {
   return (
     <footer className="mt-auto bg-sand text-caption">
-      <div className="shell pt-16 pb-10">
+      <div className="shell pt-16 pb-10 lg:pt-24">
+        <p data-reveal="letters" className="wordmark mb-14 border-b border-line pb-10 lg:mb-16">
+          <span className="sr-only">{site.shortName}</span>
+          <span aria-hidden="true" className="flex justify-between">
+            {[...site.shortName].map((letter, i) => (
+              <span key={i} className="word">
+                <span style={{ "--i": i } as CSSProperties}>{letter}</span>
+              </span>
+            ))}
+          </span>
+        </p>
         <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1.4fr_1.4fr]">
           <div>
-            <p className="text-lg font-semibold tracking-[0.28em]">{site.shortName}</p>
-            <p className="mt-4 max-w-[32ch] text-fg-2">{site.tagline}</p>
+            <p className="max-w-[32ch] text-fg-2">{site.tagline}</p>
             <ul className="mt-6 flex gap-2">
               {socialLinks.map((s) => (
                 <li key={s.label}>
