@@ -1,39 +1,24 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
-import { Eyebrow, MaskText, Reveal } from "@/components/reveal";
+import { Plus } from "lucide-react";
+import { SectionHeading } from "@/components/section-heading";
 import { faqs } from "@/lib/content";
 
+/** <details> nativo: funciona sem JavaScript e a busca da página encontra as respostas. */
 export function Faq() {
   return (
-    <section id="faq" aria-labelledby="faq-title" className="defer-render bg-cream py-28 lg:py-40">
-      <div className="mx-auto grid max-w-[90rem] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-        <div className="lg:col-span-4">
-          <Eyebrow index="09">Dúvidas</Eyebrow>
-          <MaskText
-            id="faq-title"
-            lines={["Perguntas", <em key="i" className="italic">frequentes.</em>]}
-            className="mt-6 font-display text-title font-light"
-          />
+    <section id="faq" aria-labelledby="faq-title" className="section">
+      <div className="shell grid gap-x-16 gap-y-10 lg:grid-cols-[4fr_8fr]">
+        <SectionHeading id="faq-title" title="Perguntas frequentes" />
+        <div className="faq border-b border-line">
+          {faqs.map((faq) => (
+            <details key={faq.question} name="faq" className="border-t border-line">
+              <summary className="flex items-center justify-between gap-6 py-6">
+                <h3 className="text-headline">{faq.question}</h3>
+                <Plus className="size-5 shrink-0 text-fg-2" aria-hidden="true" />
+              </summary>
+              <p className="max-w-[62ch] pr-10 pb-7 text-fg-2">{faq.answer}</p>
+            </details>
+          ))}
         </div>
-
-        <Reveal delay={0.1} className="lg:col-span-8">
-          <Accordion type="single" collapsible className="border-t border-line">
-            {faqs.map((faq) => (
-              <AccordionItem key={faq.question} value={faq.question} className="border-b border-line">
-                <AccordionTrigger className="items-center gap-6 rounded-none py-7 font-display text-2xl font-normal hover:no-underline lg:text-3xl **:data-[slot=accordion-trigger-icon]:size-5 **:data-[slot=accordion-trigger-icon]:text-ink">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="max-w-2xl pb-8 text-base leading-relaxed text-stone">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </Reveal>
       </div>
     </section>
   );

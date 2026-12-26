@@ -9,14 +9,14 @@ export const site = {
   whatsapp: "+55 11 99999-0000",
   whatsappLink: "https://wa.me/5511999990000",
   email: "concierge@atelierresidences.com.br",
-  address: "Rua Imperiale, 1000 — Jardins, São Paulo — SP",
+  address: "Rua Imperiale, 1000, Jardins, São Paulo, SP",
   street: "Rua Imperiale, 1000",
   neighborhood: "Jardins",
   creci: "CRECI 00000-J",
   cnpj: "00.000.000/0001-00",
   legalName: "Atelier Residences Negócios Imobiliários Ltda.",
   dpo: {
-    name: "Encarregado de Dados — Atelier Residences",
+    name: "Encarregado de Dados da Atelier Residences",
     email: "privacidade@atelierresidences.com.br",
   },
   policyVersion: "2026-11",
@@ -33,68 +33,9 @@ export const navLinks = [
 ];
 
 export const heroImage = {
-  src: unsplash("photo-1600585154340-be6161a56a0c", 2000),
-  alt: "Fachada do Reserva Imperiale ao entardecer, com varandas amplas, iluminação quente e paisagismo.",
+  src: unsplash("photo-1600585154526-990dced4db0d", 2000),
+  alt: "Fachada escura ao anoitecer, com brises metálicos vazados, base em ripas de madeira e luz quente no interior.",
 };
-
-export const manifesto =
-  "Acreditamos que um endereço deve ser tão singular quanto quem o habita. O Reserva Imperiale nasce da arquitetura autoral, de materiais escolhidos peça a peça e do silêncio de viver acima da cidade.";
-
-export const highlights = [
-  { value: 4, suffix: "", label: "Suítes master com closet" },
-  { value: 520, suffix: "m²+", label: "De área privativa" },
-  { value: 4, suffix: "", label: "Vagas com carregador EV" },
-  { value: 360, suffix: "º", label: "De vista panorâmica" },
-];
-
-/* ---------- Mercado: gráfico que vira skyline ---------- */
-
-export type MarketSeries = {
-  id: string;
-  num: string;
-  title: [string, string];
-  description: string;
-  unit: string;
-  format: (v: number) => string;
-  values: number[];
-};
-
-export const marketYears = ["1º", "6º", "12º", "18º", "24º", "30º", "36º", "40º"];
-
-export const marketSeries: MarketSeries[] = [
-  {
-    id: "valorizacao",
-    num: "01",
-    title: ["Altura", "da torre"],
-    description:
-      "Do térreo à cobertura, a torre chega a 144 m em 40 pavimentos, com pé-direito de 3,6 m nos andares tipo.",
-    unit: "metros",
-    format: (v) => `${v} m`,
-    values: [4, 22, 43, 65, 86, 108, 130, 144],
-  },
-  {
-    id: "vendas",
-    num: "02",
-    title: ["Residências", "acumuladas"],
-    description:
-      "São 48 residências no total, com no máximo duas por andar, o que mantém a privacidade de cada uma.",
-    unit: "residências",
-    format: (v) => `${v} resid.`,
-    values: [2, 8, 14, 20, 26, 32, 40, 48],
-  },
-  {
-    id: "altura",
-    num: "03",
-    title: ["Altitude", "da vista"],
-    description:
-      "O terreno fica a cerca de 800 m acima do nível do mar. Somada à altura da torre, a cobertura chega perto de 950 m.",
-    unit: "metros acima do mar",
-    format: (v) => `${v} m`,
-    values: [804, 822, 843, 865, 886, 908, 930, 944],
-  },
-];
-
-export const marketSource = "Medidas do projeto arquitetônico. Reserva Imperiale é um empreendimento fictício, criado para demonstração.";
 
 /* ---------- Residências ---------- */
 
@@ -111,7 +52,7 @@ export const residences = [
       "O topo do Reserva Imperiale: pé-direito duplo, terraço panorâmico e piscina privativa com borda infinita.",
     features: ["Piscina privativa", "Living em pé-direito duplo", "Cozinha gourmet com ilha"],
     image: unsplash("photo-1600607687920-4e2a09cf159d", 1600),
-    alt: "Interior de cobertura duplex com escada escultural e vista panorâmica da cidade.",
+    alt: "Sala de jantar com mesa preta, escada metálica sobre parede de concreto e portas de vidro do piso ao teto.",
   },
   {
     id: "garden",
@@ -125,7 +66,7 @@ export const residences = [
       "A sensação de uma casa suspensa, com terraço privativo arborizado e living integrado ao jardim.",
     features: ["Jardim privativo com deck", "Living aberto para o jardim", "Quatro suítes"],
     image: unsplash("photo-1600210492486-724fe5c67fb0", 1600),
-    alt: "Apartamento garden com terraço ajardinado e área de estar externa.",
+    alt: "Sala de estar ensolarada com sofá de couro, poltronas claras e plantas altas junto às janelas.",
   },
   {
     id: "sky",
@@ -138,8 +79,8 @@ export const residences = [
     description:
       "Um pavimento inteiro por residência, com elevador privativo e automação completa.",
     features: ["Elevador privativo", "Janelas do piso ao teto", "Automação completa"],
-    image: unsplash("photo-1512917774080-9991f1c4c750", 1600),
-    alt: "Sala de estar com janelas curvas do piso ao teto e vista panorâmica.",
+    image: unsplash("photo-1600607687939-ce8a6c25118c", 1600),
+    alt: "Living integrado à cozinha, com sofá cinza, painel de madeira e portas de vidro abertas para a varanda.",
   },
 ];
 
@@ -149,69 +90,44 @@ export const amenities = [
   {
     title: "Adega e wine bar",
     description: "Adega climatizada com nichos para 400 garrafas e sala de degustação.",
-    image: unsplash("photo-1414235077428-338989a2e8c0", 900),
-    alt: "Adega climatizada com prateleiras de madeira escura e garrafas selecionadas.",
+    image: unsplash("photo-1553361371-9b22f78e8b1d", 900),
+    alt: "Vinho tinto sendo servido em uma taça sobre a mesa.",
   },
   {
     title: "Spa privativo",
     description: "Salas de massagem, sauna seca, vapor e hidromassagem.",
-    image: unsplash("photo-1544161515-4ab6ce6db874", 900),
-    alt: "Spa privativo com iluminação suave e paredes em pedra natural.",
+    image: unsplash("photo-1600334129128-685c5582fd35", 900),
+    alt: "Massagem com pedras quentes e orquídeas brancas ao lado.",
   },
   {
     title: "Espaço wellness",
     description: "Musculação, estúdio de funcional e sala de alongamento.",
-    image: unsplash("photo-1540497077202-7c8a3999166f", 900),
-    alt: "Academia moderna com piso de madeira e espelhos do piso ao teto.",
+    image: unsplash("photo-1571902943202-507ec2618e8f", 900),
+    alt: "Academia com esteiras e equipamentos diante de janelas amplas, em preto e branco.",
   },
   {
     title: "Heliponto",
     description: "Pouso e decolagem conforme a regulamentação da aviação civil, com lounge de embarque.",
-    image: unsplash("photo-1486406146926-c627a92ad1ab", 900),
-    alt: "Heliponto no topo de um edifício ao entardecer, com a metrópole ao fundo.",
+    image: unsplash("photo-1543059080-f9b1272213d5", 900),
+    alt: "Vista aérea de São Paulo em dia claro, com prédios e antenas ao longo da avenida.",
   },
 ];
 
-/* ---------- Galeria de conceito (scroll horizontal) ---------- */
+/* ---------- Números do empreendimento ---------- */
 
-export const gallery = [
-  {
-    src: unsplash("photo-1600585154340-be6161a56a0c", 1400),
-    alt: "Fachada iluminada com varandas amplas ao entardecer.",
-    caption: "Fachada em brises pivotantes de madeira",
-  },
-  {
-    src: unsplash("photo-1600607687939-ce8a6c25118c", 1400),
-    alt: "Sala de estar com pé-direito duplo e janelas do piso ao teto.",
-    caption: "Living com pé-direito duplo",
-  },
-  {
-    src: unsplash("photo-1584622650111-993a426fbf0a", 1400),
-    alt: "Banheiro em mármore claro com iluminação indireta.",
-    caption: "Mármore Calacatta selecionado em Carrara",
-  },
-  {
-    src: unsplash("photo-1600566753086-00f18fb6b3ea", 1400),
-    alt: "Hall de entrada com painéis de madeira e piso em pedra polida.",
-    caption: "Hall social assinado",
-  },
-];
-
-export const differentials = [
-  { title: "Mármore Italiano", description: "Acabamentos importados de Carrara, selecionados peça a peça." },
-  { title: "Rooftop Privativo", description: "Piscinas aquecidas e deck panorâmico exclusivos." },
-  { title: "Automação Completa", description: "Clima, luz e segurança integrados em um único app." },
-  { title: "Consultoria Dedicada", description: "Um consultor acompanha da visita à entrega das chaves." },
+export const facts = [
+  { value: "48", label: "residências" },
+  { value: "40", label: "pavimentos" },
+  { value: "3", label: "tipologias" },
+  { value: "2028", label: "entrega prevista, no 4º trimestre" },
 ];
 
 /* ---------- Sobre ---------- */
 
-export const aboutStats = [
-  { value: 1, suffix: "", label: "Torre" },
-  { value: 40, suffix: "", label: "Pavimentos" },
-  { value: 48, suffix: "", label: "Residências" },
-  { value: 3, suffix: "", label: "Tipologias" },
-];
+export const aboutImage = {
+  src: unsplash("photo-1497366811353-6870744d04b2", 1600),
+  alt: "Sala de reunião envidraçada, com mesa de madeira e piso de concreto polido.",
+};
 
 /* ---------- Atendimento ---------- */
 
@@ -235,13 +151,14 @@ export const services = [
 
 /* ---------- Localização ---------- */
 
+/** `angle` em graus, no sentido horário a partir do norte; `label` é o lado do rótulo. */
 export const locationPoints = [
-  { id: "parque", label: "Parque do Ibirapuera", minutes: 5, x: 22, y: 30 },
-  { id: "gastronomia", label: "Polo gastronômico", minutes: 3, x: 64, y: 26 },
-  { id: "escola", label: "Escola internacional", minutes: 8, x: 78, y: 62 },
-  { id: "hospital", label: "Hospital de referência", minutes: 7, x: 30, y: 74 },
-  { id: "aeroporto", label: "Aeroporto de Congonhas", minutes: 15, x: 88, y: 18 },
-];
+  { id: "gastronomia", label: "Polo gastronômico", minutes: 3, angle: 340, side: "left" },
+  { id: "parque", label: "Parque do Ibirapuera", minutes: 5, angle: 160, side: "bottom" },
+  { id: "hospital", label: "Hospital de referência", minutes: 7, angle: 60, side: "top" },
+  { id: "escola", label: "Escola internacional", minutes: 8, angle: 265, side: "bottom" },
+  { id: "aeroporto", label: "Aeroporto de Congonhas", minutes: 15, angle: 185, side: "bottom" },
+] as const;
 
 /* ---------- FAQ ---------- */
 

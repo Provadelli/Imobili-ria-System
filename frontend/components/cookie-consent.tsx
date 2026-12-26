@@ -2,10 +2,8 @@
 
 import { useId, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, m } from "motion/react";
-import { Dialog } from "radix-ui";
 import { X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Modal } from "@/components/ui/modal";
 import { useConsent, type ConsentChoice } from "@/hooks/use-consent";
 import { cn } from "@/lib/utils";
 
@@ -40,69 +38,61 @@ export function CookieConsent() {
 
   return (
     <>
-      <AnimatePresence>
-        {showBanner && (
-          <m.section
-            key="banner"
-            aria-labelledby="cookie-title"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 24 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-4 bottom-4 z-[90] max-w-md rounded-3xl border border-line bg-cream p-6 text-ink shadow-[0_24px_60px_-20px_rgba(21,13,10,0.35)] sm:inset-x-auto sm:left-6 sm:bottom-6"
-          >
-            <h2 id="cookie-title" className="font-display text-2xl">
-              Sua privacidade importa
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-stone">
-              Usamos cookies necessários para o site funcionar. Com a sua permissão,
-              também usamos cookies de análise e marketing. Saiba mais na{" "}
-              <Link href="/privacidade" className="text-ink underline underline-offset-4">
-                Política de Privacidade
-              </Link>
-              .
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <Button
-                variant="pill"
-                size="pill"
-                className="h-11 flex-1 px-5"
-                onClick={() => save({ analytics: false, marketing: false })}
-              >
-                Rejeitar
-              </Button>
-              <Button variant="pill" size="pill" className="h-11 flex-1 px-5" onClick={openPreferences}>
-                Personalizar
-              </Button>
-              <Button
-                variant="pill"
-                size="pill"
-                className="h-11 w-full px-5"
-                onClick={() => save({ analytics: true, marketing: true })}
-              >
-                Aceitar todos
-              </Button>
-            </div>
-          </m.section>
-        )}
-      </AnimatePresence>
+      {showBanner && (
+        <section
+          aria-labelledby="cookie-title"
+          className="rise-in fixed inset-x-3 bottom-3 z-40 rounded-media bg-paper p-5 text-caption shadow-[0_1rem_3rem_-0.5rem_rgb(23_17_14/0.4)] sm:right-auto sm:bottom-6 sm:left-6 sm:w-[25rem] sm:p-6"
+        >
+          <h2 id="cookie-title" className="text-base">
+            Sua privacidade importa
+          </h2>
+          <p className="mt-1.5 text-fg-2">
+            Usamos cookies necessários para o site funcionar. Análise e marketing, só com a sua
+            permissão.{" "}
+            <Link href="/privacidade" className="text-fg underline underline-offset-4">
+              Política de Privacidade
+            </Link>
+          </p>
+          {/* Aceitar e rejeitar têm o mesmo peso visual (LGPD: escolha livre). */}
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => save({ analytics: false, marketing: false })}
+            >
+              Rejeitar
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => save({ analytics: true, marketing: true })}
+            >
+              Aceitar todos
+            </button>
+            <button type="button" className="btn btn-secondary btn-sm col-span-2" onClick={openPreferences}>
+              Personalizar
+            </button>
+          </div>
+        </section>
+      )}
 
-      <Dialog.Root open={preferencesOpen} onOpenChange={(open) => !open && closePreferences()}>
-        <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-[95] bg-ink/50 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0" />
-          <Dialog.Content className="fixed top-1/2 left-1/2 z-[96] max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl bg-cream p-6 text-ink shadow-2xl sm:p-8 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95">
-            {preferencesOpen && (
-              <Preferences
-                initial={{
-                  analytics: consent?.analytics ?? false,
-                  marketing: consent?.marketing ?? false,
-                }}
-                onSave={save}
-              />
-            )}
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
+      <Modal
+        open={preferencesOpen}
+        onClose={closePreferences}
+        labelledBy="cookie-preferences-title"
+        className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg rounded-media bg-paper text-fg"
+      >
+        {preferencesOpen && (
+          <Preferences
+            initial={{
+              analytics: consent?.analytics ?? false,
+              marketing: consent?.marketing ?? false,
+            }}
+            onSave={save}
+            onClose={closePreferences}
+          />
+        )}
+      </Modal>
     </>
   );
 }
@@ -110,41 +100,43 @@ export function CookieConsent() {
 function Preferences({
   initial,
   onSave,
+  onClose,
 }: {
   initial: ConsentChoice;
   onSave: (choice: ConsentChoice) => void;
+  onClose: () => void;
 }) {
   const [choice, setChoice] = useState<ConsentChoice>(initial);
   const baseId = useId();
 
   return (
-    <>
+    <div className="p-6 sm:p-8">
       <div className="flex items-start justify-between gap-4">
-        <Dialog.Title className="font-display text-3xl">Preferências de cookies</Dialog.Title>
-        <Dialog.Close asChild>
-          <Button variant="pill" size="icon-pill" aria-label="Fechar preferências" className="size-11">
-            <X />
-          </Button>
-        </Dialog.Close>
+        <h2 id="cookie-preferences-title" className="pt-1.5 text-headline">
+          Preferências de cookies
+        </h2>
+        <button type="button" className="icon-btn" aria-label="Fechar preferências" onClick={onClose}>
+          <X className="size-5" aria-hidden="true" />
+        </button>
       </div>
-      <Dialog.Description className="mt-2 text-sm leading-relaxed text-stone">
-        Escolha quais categorias você autoriza. Você pode mudar de ideia a qualquer momento
-        pelo link “Preferências de cookies” no rodapé.
-      </Dialog.Description>
+      <p className="mt-2 text-caption text-fg-2">
+        Escolha quais categorias você autoriza. Você pode mudar de ideia a qualquer momento pelo
+        link “Preferências de cookies” no rodapé.
+      </p>
 
-      <ul className="mt-6 divide-y divide-line border-y border-line">
+      <ul className="mt-6 border-b border-line">
         {categories.map((cat) => {
           const locked = cat.key === "necessary";
           const checked = locked ? true : choice[cat.key as keyof ConsentChoice];
           const labelId = `${baseId}-${cat.key}`;
           const descId = `${labelId}-desc`;
           return (
-            <li key={cat.key} className="flex items-start justify-between gap-6 py-5">
+            <li key={cat.key} className="flex items-center justify-between gap-6 border-t border-line py-4">
               <div>
-                <p id={labelId} className="font-medium">
+                <p id={labelId} className="font-semibold">
                   {cat.title}
                 </p>
-                <p id={descId} className="mt-1 text-sm text-stone">
+                <p id={descId} className="mt-0.5 text-caption text-fg-2">
                   {cat.description}
                 </p>
               </div>
@@ -161,16 +153,16 @@ function Preferences({
                   setChoice((prev) => ({ ...prev, [key]: !prev[key] }));
                 }}
                 className={cn(
-                  "relative mt-1 inline-flex h-7 w-12 shrink-0 items-center rounded-full border transition-colors duration-300",
-                  checked ? "border-ink bg-ink" : "border-stone bg-transparent",
-                  locked && "cursor-not-allowed opacity-60"
+                  "h-8 w-13 shrink-0 rounded-full p-0.5 transition-colors duration-300",
+                  checked ? "bg-accent" : "bg-field",
+                  locked && "cursor-not-allowed opacity-60",
                 )}
               >
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "inline-block size-5 rounded-full transition-transform duration-300 ease-(--ease-lux)",
-                    checked ? "translate-x-6 bg-cream" : "translate-x-1 bg-stone"
+                    "block size-7 rounded-full bg-paper shadow-sm transition-transform duration-300 ease-(--ease-spring)",
+                    checked && "translate-x-5",
                   )}
                 />
               </button>
@@ -179,19 +171,18 @@ function Preferences({
         })}
       </ul>
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        <Button
-          variant="pill"
-          size="pill"
-          className="h-11 flex-1 px-5"
+      <div className="mt-6 grid gap-2 sm:grid-cols-2">
+        <button
+          type="button"
+          className="btn btn-primary btn-sm"
           onClick={() => onSave({ analytics: false, marketing: false })}
         >
           Rejeitar todos
-        </Button>
-        <Button variant="pill" size="pill" className="h-11 flex-1 px-5" onClick={() => onSave(choice)}>
+        </button>
+        <button type="button" className="btn btn-primary btn-sm" onClick={() => onSave(choice)}>
           Salvar escolhas
-        </Button>
+        </button>
       </div>
-    </>
+    </div>
   );
 }

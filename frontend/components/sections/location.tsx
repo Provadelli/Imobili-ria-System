@@ -1,124 +1,102 @@
-"use client";
-
-import { useState } from "react";
-import { m, useReducedMotion } from "motion/react";
-import { Eyebrow, MaskText } from "@/components/reveal";
+import { SectionHeading } from "@/components/section-heading";
 import { locationPoints, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
+const RINGS = [5, 10, 15];
+/** Raio, em % do quadro, que equivale a 15 minutos. */
+const MAX_RADIUS = 40;
+
+const radius = (minutes: number) => (minutes / 15) * MAX_RADIUS;
+
+function place(minutes: number, angle: number) {
+  const rad = (angle * Math.PI) / 180;
+  return {
+    left: `${(50 + radius(minutes) * Math.sin(rad)).toFixed(2)}%`,
+    top: `${(50 - radius(minutes) * Math.cos(rad)).toFixed(2)}%`,
+  };
+}
+
+const labelSide = {
+  left: "right-full top-1/2 mr-3 -translate-y-1/2",
+  top: "bottom-full left-1/2 mb-2 -translate-x-1/2",
+  bottom: "top-full left-1/2 mt-2 -translate-x-1/2",
+};
+
 /**
- * Mapa ilustrado em SVG — sem iframe de terceiros, então nenhum dado do
- * visitante é enviado a serviços externos sem consentimento (LGPD).
+ * Mapa de tempo em SVG e HTML: a distância até o centro é o tempo de carro.
+ * Sem iframe de terceiros, nenhum dado do visitante sai do site (LGPD).
+ * A lista ao lado traz a mesma informação em texto.
  */
 export function Location() {
-  const [active, setActive] = useState<string | null>(null);
-  const reduceMotion = useReducedMotion();
-  const duration = reduceMotion ? 0 : 0.4;
-
   return (
-    <section id="localizacao" aria-labelledby="localizacao-title" className="defer-render bg-cream py-28 lg:py-40">
-      <div className="mx-auto grid max-w-[90rem] grid-cols-1 items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-        <div className="lg:col-span-5">
-          <Eyebrow index="08">Localização</Eyebrow>
-          <MaskText
+    <section id="localizacao" aria-labelledby="localizacao-title" className="section bg-sand">
+      <div className="shell grid items-center gap-x-16 gap-y-12 lg:grid-cols-[5fr_7fr]">
+        <div>
+          <SectionHeading
             id="localizacao-title"
-            lines={["Tudo perto.", <em key="i" className="italic">Nada por perto.</em>]}
-            className="mt-6 font-display text-title font-light"
+            title={
+              <>
+                Tudo perto. <em>Nada por perto.</em>
+              </>
+            }
+            lead={site.address}
           />
-          <p className="mt-6 max-w-md text-base leading-relaxed text-stone">{site.address}</p>
-
-          <ul className="mt-12 border-t border-line">
-            {locationPoints.map((point) => (
-              <li key={point.id} className="border-b border-line">
-                <button
-                  type="button"
-                  onMouseEnter={() => setActive(point.id)}
-                  onMouseLeave={() => setActive(null)}
-                  onFocus={() => setActive(point.id)}
-                  onBlur={() => setActive(null)}
-                  onClick={() => setActive(point.id)}
-                  aria-describedby="mapa-legenda"
-                  className="flex w-full items-baseline justify-between gap-6 py-5 text-left"
-                >
-                  <span
-                    className={cn(
-                      "font-display text-2xl transition-transform duration-500 ease-(--ease-lux)",
-                      active === point.id && "translate-x-3"
-                    )}
-                  >
-                    {point.label}
-                  </span>
-                  <span className="shrink-0 text-sm text-stone tabular-nums">{point.minutes} min</span>
-                </button>
-              </li>
-            ))}
-          </ul>
+          <dl className="mt-10 border-b border-line">
+            {[...locationPoints]
+              .sort((a, b) => a.minutes - b.minutes)
+              .map((point) => (
+                <div key={point.id} className="flex items-baseline justify-between gap-6 border-t border-line py-4">
+                  <dt>{point.label}</dt>
+                  <dd className="shrink-0 font-semibold tabular-nums">{point.minutes} min</dd>
+                </div>
+              ))}
+          </dl>
         </div>
 
-        <figure className="lg:col-span-7">
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[2rem] bg-ink">
-            <svg viewBox="0 0 100 80" className="absolute inset-0 h-full w-full" aria-hidden="true">
-              <g stroke="#fcf9f3" strokeOpacity="0.08" strokeWidth="0.3">
-                {Array.from({ length: 13 }).map((_, i) => (
-                  <line key={`v${i}`} x1={i * 9 + 2} y1="0" x2={i * 9 - 6} y2="80" />
-                ))}
-                {Array.from({ length: 10 }).map((_, i) => (
-                  <line key={`h${i}`} x1="0" y1={i * 9 + 3} x2="100" y2={i * 9 - 2} />
-                ))}
-              </g>
-              <path d="M0 52 C 30 46, 55 58, 100 40" fill="none" stroke="#c9ad84" strokeOpacity="0.5" strokeWidth="0.8" />
-              <path d="M38 0 C 42 30, 60 50, 58 80" fill="none" stroke="#c9ad84" strokeOpacity="0.35" strokeWidth="0.6" />
-              <ellipse cx="22" cy="30" rx="12" ry="8" fill="#c9ad84" fillOpacity="0.08" />
-
-              {locationPoints.map((p) => (
-                <m.line
-                  key={p.id}
-                  x1="50"
-                  y1="46"
-                  x2={p.x}
-                  y2={p.y}
-                  stroke="#c9ad84"
-                  strokeWidth="0.35"
-                  strokeDasharray="1 1"
-                  initial={false}
-                  animate={{ opacity: active === p.id ? 1 : active ? 0.1 : 0.35 }}
-                  transition={{ duration }}
+        <figure>
+          <div aria-hidden="true" className="relative mx-auto aspect-square w-full max-w-[40rem] text-[0.75rem] leading-4 font-semibold sm:text-caption">
+            <svg viewBox="0 0 100 100" className="absolute inset-0 size-full">
+              {[...RINGS].reverse().map((minutes) => (
+                <circle
+                  key={minutes}
+                  cx="50"
+                  cy="50"
+                  r={radius(minutes)}
+                  fill="var(--paper)"
+                  fillOpacity="0.55"
+                  stroke="var(--field)"
+                  strokeOpacity="0.5"
+                  strokeWidth="0.15"
                 />
               ))}
-
-              {locationPoints.map((p) => (
-                <g key={p.id}>
-                  <m.circle
-                    cx={p.x}
-                    cy={p.y}
-                    fill="#c9ad84"
-                    initial={false}
-                    animate={{ r: active === p.id ? 2.2 : 1.1, opacity: active && active !== p.id ? 0.35 : 1 }}
-                    transition={{ duration }}
-                  />
-                  <text
-                    x={p.x}
-                    y={p.y - 3.5}
-                    textAnchor="middle"
-                    fontSize="2.6"
-                    fill="#fcf9f3"
-                    className="font-sans transition-opacity duration-300"
-                    style={{ opacity: active === p.id ? 1 : 0 }}
-                  >
-                    {p.minutes} min
-                  </text>
-                </g>
-              ))}
-
-              <circle cx="50" cy="46" r="5" fill="#c9ad84" fillOpacity="0.15" className="motion-safe:animate-pulse" />
-              <circle cx="50" cy="46" r="1.8" fill="#fcf9f3" />
-              <text x="50" y="53" textAnchor="middle" fontSize="2.4" fill="#fcf9f3" letterSpacing="0.4">
-                RESERVA IMPERIALE
-              </text>
             </svg>
+
+            {RINGS.map((minutes) => (
+              <span
+                key={minutes}
+                style={place(minutes, 115)}
+                className="absolute -translate-1/2 rounded-full bg-sand px-1.5 font-medium text-fg-2"
+              >
+                {minutes} min
+              </span>
+            ))}
+
+            {locationPoints.map((point) => (
+              <span key={point.id} style={place(point.minutes, point.angle)} className="absolute -translate-1/2">
+                <span className="block size-2.5 rounded-full bg-accent sm:size-3" />
+                <span className={cn("absolute whitespace-nowrap", labelSide[point.side])}>{point.label}</span>
+              </span>
+            ))}
+
+            <span className="absolute top-1/2 left-1/2 -translate-1/2">
+              <span className="block size-4 rounded-full bg-ink sm:size-5" />
+              <span className="absolute top-1/2 left-full ml-2.5 -translate-y-1/2 whitespace-nowrap">
+                Reserva Imperiale
+              </span>
+            </span>
           </div>
-          <figcaption id="mapa-legenda" className="mt-4 text-sm text-stone">
-            Mapa ilustrativo. Tempos estimados de carro a partir do Reserva Imperiale.
+          <figcaption className="mt-6 text-center text-caption text-fg-2">
+            Quanto mais longe do centro, mais tempo de carro. Tempos estimados e direções aproximadas.
           </figcaption>
         </figure>
       </div>
