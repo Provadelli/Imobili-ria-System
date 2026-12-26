@@ -1,21 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { ConsentProvider } from "@/hooks/use-consent";
 import { CookieConsent } from "@/components/cookie-consent";
-import { MotionProvider } from "@/components/motion-provider";
 import { JsonLd } from "@/components/json-ld";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
 
-const displayFont = Manrope({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const bodyFont = Inter({
-  variable: "--font-body",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   display: "swap",
 });
@@ -42,30 +34,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fcf9f3",
+  themeColor: "#17110e",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${displayFont.variable} ${bodyFont.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col bg-cream text-ink">
+    <html lang="pt-BR" className={`${manrope.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col">
         <a
           href="#main-content"
-          className="sr-only rounded-full bg-ink px-5 py-3 text-sm text-cream focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100]"
+          className="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-4 focus:z-[100] focus:px-6 focus:py-3"
         >
           Pular para o conteúdo
         </a>
-        <MotionProvider>
-          <ConsentProvider>
-            {children}
-            <CookieConsent />
-          </ConsentProvider>
-        </MotionProvider>
+        <ConsentProvider>
+          {children}
+          <CookieConsent />
+        </ConsentProvider>
         <JsonLd />
       </body>
     </html>

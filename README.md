@@ -22,13 +22,14 @@
 
 | Recurso | O que faz |
 |---|---|
-| Carrossel de imóveis | Hero com fachada e as três tipologias, autoplay que pausa ao passar o mouse ou focar e respeita `prefers-reduced-motion`. |
-| Catálogo por abas | Cobertura, Garden e Sky com área, suítes, vagas e diferenciais. |
-| Planta em 3D | Isométrica em SVG puro, calculada no cliente: gire arrastando, separe os ambientes em camadas e veja a área de cada cômodo. Sem biblioteca 3D. |
-| Comodidades | Carrossel com teclado, gesto de arrastar e pausa ao focar. |
+| Hero imersivo | Foto em tela cheia com seletor de fachada e tipologias. Nada gira sozinho; ao rolar, a imagem se recolhe em moldura (CSS puro). |
+| Comparação de imóveis | Cobertura, Garden e Sky lado a lado, com área, suítes, vagas e diferenciais alinhados. |
+| Planta em 3D | Isométrica em SVG puro, calculada no cliente: monta-se ao entrar na tela, gira arrastando, separa os ambientes em camadas e mostra a área de cada cômodo. Só é baixada quando está perto da tela. |
+| Comodidades | Trilho com rolagem nativa: toque, trackpad, teclado e botões. |
+| Mapa de tempo | Pontos de interesse em anéis de 5, 10 e 15 minutos. SVG próprio, sem iframe de terceiros. |
 | Contato por WhatsApp | O formulário valida os campos e abre `wa.me` com a mensagem pronta. Não há backend nem coleta no servidor. |
-| Privacidade | Banner de cookies com preferências e política de privacidade. O mapa é um SVG próprio, sem iframe de terceiros. |
-| SEO | Metadata, Open Graph, `robots.txt`, `sitemap.xml` e JSON-LD (`RealEstateAgent` e `FAQPage`). |
+| Privacidade | Banner de cookies com preferências e política de privacidade. |
+| SEO | Metadata, Open Graph com imagem própria, `robots.txt`, `sitemap.xml` e JSON-LD (`RealEstateAgent` e `FAQPage`). |
 
 ## Stack
 
@@ -36,9 +37,9 @@
 |---|---|
 | Framework | Next.js 16.3 (Turbopack), React 19 |
 | Linguagem | TypeScript 5 |
-| Estilo | Tailwind CSS 4, componentes Radix |
-| Animação | `motion` com `LazyMotion` |
-| Tipografia | Manrope e Inter (`next/font`) |
+| Estilo | Tailwind CSS 4 com tokens semânticos em `app/globals.css` |
+| Interação | CSS nativo (scroll-driven, `@starting-style`), `<dialog>` e `<details>`. Sem biblioteca de animação ou de componentes |
+| Tipografia | Manrope (`next/font`) |
 | Imagens | `next/image` (AVIF/WebP), fotos do Unsplash |
 | Hospedagem | Vercel |
 
@@ -51,7 +52,7 @@
 │   ├── components/
 │   │   ├── sections/        # hero, imóveis, planta 3D, comodidades, contato...
 │   │   ├── floor-plan-3d.tsx  # planta isométrica em SVG
-│   │   └── ui/              # componentes base
+│   │   └── ui/modal.tsx     # diálogo nativo
 │   └── lib/
 │       ├── content.ts       # textos e dados do site
 │       ├── floor-plans.ts   # ambientes de cada planta
@@ -83,6 +84,16 @@ npm run dev          # http://localhost:3000
 
 Arquivos `.env*` não vão para o git.
 
+## Sistema de design
+
+Tudo parte de `frontend/app/globals.css`:
+
+- **Superfícies:** `paper`, `sand` e `ink`. A classe `.on-dark` troca os tokens (`fg`, `fg-2`, `line`, `accent`...), então o mesmo componente serve em fundo claro e escuro.
+- **Layout:** toda seção usa `.section` (ritmo vertical) e `.shell` (largura e margens).
+- **Títulos:** `SectionHeading`, com a segunda frase em `<em>`.
+- **Controles:** `.btn`, `.icon-btn`, `.segmented`, `.link` e `.field`.
+- **Preferências do sistema:** movimento, transparência e contraste (`prefers-*`) são respeitados.
+
 ## Editar o conteúdo
 
 - Textos, contatos, imóveis, comodidades e FAQ: `frontend/lib/content.ts`.
@@ -94,19 +105,19 @@ Arquivos `.env*` não vão para o git.
 - ✅ Redesign institucional, carrossel, planta 3D, SEO técnico e CI (lint e build).
 - Limitação: a planta 3D é esquemática, serve para entender a distribuição e não para medir o projeto.
 - Limitação: as fotos não representam um empreendimento real.
-- Lighthouse no deploy de produção (19/11/2026, uma rodada por formato):
+- Lighthouse 13 local, build de produção (25/12/2026, uma rodada por formato):
 
 | Formato | Performance | Acessibilidade | Boas práticas | SEO |
 |---|---|---|---|---|
-| Mobile | 99 | 100 | 100 | 100 |
+| Mobile | 100 | 100 | 100 | 100 |
 | Desktop | 100 | 100 | 100 | 100 |
 
-  No mobile: LCP de 1,1 s, TBT de 150 ms e CLS 0. A nota de Performance oscila entre rodadas.
+  No mobile: LCP de 0,9 s, TBT de 40 ms e CLS 0. A nota de Performance oscila entre rodadas; repita a medição no deploy.
 
 Próximos passos:
 
 1. Trocar dados e imagens de exemplo por reais.
-2. Adicionar imagem Open Graph dedicada.
+2. Apontar os links de redes sociais para os perfis da marca.
 
 ## Autor
 

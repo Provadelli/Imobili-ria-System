@@ -1,38 +1,24 @@
 import type { ReactNode } from "react";
-import { Eyebrow, Reveal } from "@/components/reveal";
 import { cn } from "@/lib/utils";
 
+/** Cabeçalho único de seção. A segunda frase do título vai em <em>. */
 export function SectionHeading({
   id,
-  eyebrow,
   title,
   lead,
   className,
-  tone = "light",
 }: {
   id: string;
-  eyebrow: string;
   title: ReactNode;
   lead?: ReactNode;
   className?: string;
-  tone?: "light" | "dark";
 }) {
   return (
-    <Reveal className={cn("max-w-2xl", className)}>
-      <Eyebrow className={tone === "dark" ? "text-champagne" : "text-bronze"}>{eyebrow}</Eyebrow>
-      <h2
-        id={id}
-        className={`font-display mt-4 text-title font-semibold tracking-tight text-balance ${
-          tone === "dark" ? "on-dark text-cream" : "text-ink"
-        }`}
-      >
+    <div className={cn("max-w-3xl", className)}>
+      <h2 id={id} className="text-title">
         {title}
       </h2>
-      {lead && (
-        <p className={cn("mt-5 text-base leading-relaxed", tone === "dark" ? "text-cream/75" : "text-stone")}>
-          {lead}
-        </p>
-      )}
-    </Reveal>
+      {lead && <p className="mt-5 max-w-[38rem] text-lead text-balance text-fg-2">{lead}</p>}
+    </div>
   );
 }

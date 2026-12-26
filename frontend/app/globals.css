@@ -1,292 +1,309 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/*
+ * Sistema de design Atelier
+ *
+ * 1. Três superfícies: paper, sand e ink. A classe .on-dark troca os tokens
+ *    semânticos (fg, fg-2, line, accent...), então cada componente é escrito
+ *    uma única vez e funciona em qualquer superfície.
+ * 2. Uma família tipográfica (Manrope). A hierarquia vem de tamanho e peso.
+ * 3. Um container (.shell) e um ritmo vertical (.section).
+ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-body);
-  --font-heading: var(--font-display);
-  --font-display: var(--font-display);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
 
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-
-  /* Atelier — paleta editorial */
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-cream: var(--cream);
+  --color-paper: var(--paper);
   --color-sand: var(--sand);
-  --color-linen: var(--linen);
-  --color-stone: var(--stone);
-  --color-bronze: var(--bronze);
-  --color-champagne: var(--champagne);
+  --color-ink: var(--ink);
+
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
   --color-line: var(--line);
+  --color-field: var(--field);
+  --color-fill: var(--fill);
+  --color-accent: var(--accent);
+  --color-error: var(--error);
+  --color-btn: var(--btn);
+  --color-btn-fg: var(--btn-fg);
 
-  /* Escala tipográfica fluida */
-  --text-display: clamp(2.25rem, 1.5rem + 3.2vw, 4.25rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.02em;
-  --text-title: clamp(1.875rem, 1.45rem + 1.7vw, 3rem);
-  --text-title--line-height: 1.1;
-  --text-title--letter-spacing: -0.015em;
-  --text-subtitle: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
-  --text-subtitle--line-height: 1.15;
-  --text-eyebrow: 0.75rem;
-  --text-eyebrow--line-height: 1rem;
-  --text-eyebrow--letter-spacing: 0.16em;
+  --text-display: clamp(2.5rem, 1.55rem + 4vw, 5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(2rem, 1.45rem + 2.3vw, 3.5rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.03em;
+  --text-headline: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5625rem);
+  --text-headline--line-height: 1.25;
+  --text-headline--letter-spacing: -0.015em;
+  --text-lead: clamp(1.125rem, 1.06rem + 0.28vw, 1.3125rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: -0.01em;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.55;
+  --text-caption: 0.875rem;
+  --text-caption--line-height: 1.45;
 
-  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-media: 1.25rem;
+  --radius-control: 0.75rem;
 
-  --animate-ken-burns: ken-burns 18s var(--ease-lux) both;
-  --animate-scroll-line: scroll-line 2.4s var(--ease-lux) infinite;
-
-  --animate-mask-up: mask-up 1.4s var(--ease-lux) both;
-  --animate-rise: rise 1.2s var(--ease-lux) both;
-  --animate-fade-rise: fade-rise 1.2s var(--ease-lux) both;
-
-  @keyframes mask-up {
-    from {
-      translate: 0 110%;
-    }
-  }
-  @keyframes rise {
-    from {
-      translate: 0 24px;
-    }
-  }
-  @keyframes fade-rise {
-    from {
-      opacity: 0;
-      translate: 0 24px;
-    }
-  }
-  @keyframes ken-burns {
-    from {
-      scale: 1.12;
-    }
-    to {
-      scale: 1;
-    }
-  }
-  @keyframes scroll-line {
-    0% {
-      transform: scaleY(0);
-      transform-origin: top;
-    }
-    45% {
-      transform: scaleY(1);
-      transform-origin: top;
-    }
-    55% {
-      transform: scaleY(1);
-      transform-origin: bottom;
-    }
-    100% {
-      transform: scaleY(0);
-      transform-origin: bottom;
-    }
-  }
+  /* Curva de mola criticamente amortecida: responde na hora e assenta sem quicar. */
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1);
 }
 
 :root {
-  /* Todos os pares de texto/fundo usados verificados para WCAG AA (≥ 4.5:1). */
-  --ink: #150d0a;
-  --ink-soft: #2c221e;
-  --cream: #fcf9f3;
-  --sand: #f3efe7;
-  --linen: #e9e3d8;
-  --stone: #5a4f4a; /* 7.4:1 sobre cream */
-  --bronze: #725b38; /* 6.1:1 sobre cream */
-  --champagne: #c9ad84; /* 8.6:1 sobre ink */
-  --line: #d9cfc4;
+  --paper: #fdfcfa;
+  --sand: #f4f1eb;
+  --ink: #17110e;
 
-  --background: var(--cream);
-  --foreground: var(--ink);
-  --card: #ffffff;
-  --card-foreground: var(--ink);
-  --popover: #ffffff;
-  --popover-foreground: var(--ink);
-  --primary: var(--ink);
-  --primary-foreground: var(--cream);
-  --secondary: var(--linen);
-  --secondary-foreground: var(--ink);
-  --muted: var(--sand);
-  --muted-foreground: var(--stone);
-  --accent: var(--linen);
-  --accent-foreground: var(--ink);
-  --destructive: #b3261e;
-  --border: var(--line);
-  --input: var(--line);
-  --ring: var(--bronze);
-  --radius: 0.75rem;
+  --fg: var(--ink);
+  --fg-2: #625852; /* 6,2:1 sobre sand */
+  --line: #dfd8ce;
+  --field: #8a7f78; /* contorno de campo ≥ 3:1 */
+  --fill: rgb(23 17 14 / 0.06);
+  --accent: #725b38; /* 5,8:1 sobre sand */
+  --error: #b3261e;
+  --btn: var(--ink);
+  --btn-fg: var(--paper);
+
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3rem);
+  --shell: 76rem;
+  --header-h: 3.75rem;
+}
+
+.on-dark {
+  --fg: #fbf8f3;
+  --fg-2: #c2b7af; /* 9:1 sobre ink */
+  --line: rgb(251 248 243 / 0.16);
+  --field: #8f847d;
+  --fill: rgb(251 248 243 / 0.1);
+  --accent: #d6bb92;
+  --error: #ffb4ab;
+  --btn: #fbf8f3;
+  --btn-fg: var(--ink);
+  color: var(--fg);
+  color-scheme: dark;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --fg-2: #3d3530;
+    --line: #8a7f78;
+  }
+  .on-dark {
+    --fg-2: #ece5dd;
+    --line: rgb(251 248 243 / 0.5);
+  }
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
   }
   html {
-    @apply font-sans scroll-smooth;
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
     -webkit-text-size-adjust: 100%;
+    accent-color: var(--accent);
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
   body {
-    @apply bg-background text-foreground;
-    text-rendering: optimizeLegibility;
+    background: var(--paper);
+    color: var(--fg);
+    font-weight: 450;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  /* Segunda frase do título: mesma voz, um passo atrás. */
+  h2 em {
+    display: block;
+    font-style: normal;
+    color: var(--fg-2);
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  select,
+  label:has(input) {
+    cursor: pointer;
   }
   ::selection {
-    background: var(--champagne);
-    color: var(--ink);
+    background: #d6bb92;
+    color: #17110e;
   }
   :focus-visible {
-    outline: 2px solid var(--bronze);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
-  .on-dark :focus-visible {
-    outline-color: var(--champagne);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-}
-
-@keyframes plan-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes plan-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.plan-float {
-  animation: plan-float 6s ease-in-out infinite;
-}
-
-.plan-stage {
-  background-image:
-    radial-gradient(circle at 50% 55%, rgba(60, 80, 140, 0.35), transparent 60%),
-    linear-gradient(rgba(233, 207, 160, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(233, 207, 160, 0.05) 1px, transparent 1px);
-  background-size: auto, 32px 32px, 32px 32px;
-}
-
-.font-display em {
-  font-style: normal;
-  color: var(--bronze);
-}
-
-.on-dark .font-display em,
-.font-display.on-dark em {
-  color: var(--champagne);
 }
 
 @layer components {
-  /* Rótulo editorial (ex.: "01 — Residências") */
-  .eyebrow {
-    @apply text-eyebrow font-medium uppercase;
+  .shell {
+    width: 100%;
+    max-width: calc(var(--shell) + 2 * var(--gutter));
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section {
+    padding-block: clamp(5rem, 3.2rem + 6.4vw, 9rem);
+  }
+  .after-heading {
+    margin-top: clamp(2.5rem, 1.7rem + 3vw, 4.5rem);
   }
 
-  /*
-   * Botão "fill on hover": transparente em repouso; um círculo cresce
-   * a partir do centro no hover/foco e preenche o botão.
-   * A cor do preenchimento vem de --fill.
-   */
-  .fill-hover {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 999px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-align: center;
     transition:
-      color 0.5s var(--ease-lux),
-      border-color 0.5s var(--ease-lux);
+      transform 0.3s var(--ease-spring),
+      background-color 0.2s,
+      opacity 0.2s;
   }
-  .fill-hover::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    z-index: -1;
-    width: max(150%, 7rem);
-    aspect-ratio: 1;
-    border-radius: 9999px;
-    background: var(--fill, currentColor);
-    translate: -50% -50%;
-    scale: 0;
-    transition: scale 0.65s var(--ease-lux);
+  .btn:active,
+  .icon-btn:active:not(:disabled) {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
   }
-  .fill-hover:hover::before,
-  .fill-hover:focus-visible::before,
-  .fill-hover[aria-pressed="true"]::before,
-  .fill-hover[aria-selected="true"]::before {
-    scale: 1;
+  .btn-primary {
+    background: var(--btn);
+    color: var(--btn-fg);
+  }
+  .btn-primary:hover {
+    background: color-mix(in srgb, var(--btn) 84%, var(--accent));
+  }
+  .btn-secondary {
+    background: var(--fill);
+    color: var(--fg);
+  }
+  .btn-secondary:hover,
+  .icon-btn:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--fg) 15%, transparent);
+  }
+  .btn-sm {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    font-size: 0.9375rem;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--fg);
+    transition:
+      transform 0.3s var(--ease-spring),
+      background-color 0.2s,
+      opacity 0.2s;
+  }
+  .icon-btn:disabled {
+    cursor: default;
+    opacity: 0.35;
   }
 
-  /* Texto em contorno, usado em títulos inativos */
-  .text-outline {
-    color: transparent;
-    -webkit-text-stroke: 1px currentColor;
+  /* Link de ação no texto */
+  .link {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
   }
 
-  /* Linha animada sob links de texto */
-  .link-underline {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-repeat: no-repeat;
-    background-position: 0 100%;
-    transition: background-size 0.5s var(--ease-lux);
+  /* Controle segmentado */
+  .segmented {
+    display: flex;
+    gap: 0.125rem;
+    padding: 0.1875rem;
+    border-radius: 999px;
+    background: var(--fill);
   }
-  .link-underline:hover,
-  .link-underline:focus-visible {
-    background-size: 100% 1px;
+  .segmented button {
+    flex: 1 1 auto;
+    min-height: 2.5rem;
+    padding: 0.375rem 1rem;
+    border-radius: 999px;
+    color: var(--fg);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 0.25s,
+      color 0.25s;
+  }
+  @media (max-width: 26rem) {
+    .segmented button {
+      padding-inline: 0.625rem;
+      font-size: 0.875rem;
+    }
+  }
+  .segmented button:hover:not([aria-pressed="true"]) {
+    background: var(--fill);
+  }
+  .segmented button[aria-pressed="true"] {
+    background: var(--btn);
+    color: var(--btn-fg);
   }
 
-  /* Barra de rolagem oculta em trilhos de carrossel */
+  /* Campos de formulário */
+  .field {
+    scroll-margin-block: 8rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--field);
+    border-radius: var(--radius-control);
+    background: var(--fill);
+    color: var(--fg);
+    caret-color: var(--accent);
+    transition: border-color 0.2s;
+  }
+  .field::placeholder {
+    color: var(--fg-2);
+    opacity: 1;
+  }
+  .field:hover {
+    border-color: var(--fg-2);
+  }
+  .field:focus-visible {
+    border-color: var(--accent);
+    outline-offset: 0;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--error);
+  }
+  .field option {
+    background: var(--ink);
+    color: #fbf8f3;
+  }
+
   .no-scrollbar {
     scrollbar-width: none;
   }
@@ -295,8 +312,158 @@
   }
 }
 
-/* Seções abaixo da dobra só são renderizadas quando se aproximam da tela. */
-.defer-render {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 900px;
+/* ---------- Cabeçalho ---------- */
+
+.site-header {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: 0 1px 0 var(--line);
+  transition:
+    background-color 0.35s,
+    box-shadow 0.35s;
+}
+/* O degradê fica no próprio cabeçalho: o texto é legível sobre qualquer foto. */
+.site-header[data-clear="true"] {
+  background: linear-gradient(to bottom, rgb(23 17 14 / 0.78), rgb(23 17 14 / 0.5) 60%, transparent);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header:not([data-clear="true"]) {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero-scrim {
+  background:
+    linear-gradient(to top, rgb(23 17 14 / 0.88), rgb(23 17 14 / 0.6) 45%, rgb(23 17 14 / 0.1) 88%),
+    linear-gradient(to right, rgb(23 17 14 / 0.62), transparent 68%);
+}
+
+/* Ao rolar, a imagem de tela cheia se recolhe em uma moldura. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-frame {
+      animation: hero-frame linear both;
+      animation-timeline: scroll();
+      animation-range: 0 90vh;
+    }
+    .hero-media {
+      animation: hero-media linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100vh;
+    }
+  }
+}
+@keyframes hero-frame {
+  from {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+  to {
+    clip-path: inset(0 var(--gutter) 0 var(--gutter) round 0 0 1.75rem 1.75rem);
+  }
+}
+@keyframes hero-media {
+  to {
+    transform: scale(1.08);
+  }
+}
+
+/* ---------- Dúvidas (details nativo) ---------- */
+
+.faq {
+  interpolate-size: allow-keywords;
+}
+.faq summary {
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary svg {
+  transition: transform 0.35s var(--ease-spring);
+}
+.faq details[open] summary svg {
+  transform: rotate(45deg);
+}
+.faq details::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size 0.4s var(--ease-spring),
+    opacity 0.25s,
+    content-visibility 0.4s allow-discrete;
+}
+.faq details[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* ---------- Diálogos ---------- */
+
+dialog.modal {
+  opacity: 0;
+  transform: translateY(1rem) scale(0.98);
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--ease-spring),
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+dialog.modal[open] {
+  opacity: 1;
+  transform: none;
+}
+dialog.modal::backdrop {
+  background: rgb(23 17 14 / 0);
+  transition:
+    background-color 0.3s,
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+dialog.modal[open]::backdrop {
+  background: rgb(23 17 14 / 0.5);
+}
+@starting-style {
+  dialog.modal[open] {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.98);
+  }
+  dialog.modal[open]::backdrop {
+    background: rgb(23 17 14 / 0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 0.5s var(--ease-spring) both;
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .faq details::details-content {
+    transition: none;
+  }
 }

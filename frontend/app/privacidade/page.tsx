@@ -28,7 +28,8 @@ const sections = [
       <ul>
         <li>
           <strong>Formulário de contato:</strong> nome, e-mail, telefone, residência de interesse
-          e mensagem opcional.
+          e mensagem opcional. O formulário só monta o texto no seu navegador: os dados chegam até
+          nós quando você envia a mensagem pelo WhatsApp.
         </li>
         <li>
           <strong>Cookies necessários:</strong> registro da sua escolha de cookies (armazenado
@@ -63,7 +64,7 @@ const sections = [
     body: (
       <p>
         Não vendemos dados pessoais. Podemos compartilhá-los apenas com operadores que nos
-        prestam serviços (hospedagem, e-mail, CRM), sob contrato e com as mesmas garantias
+        prestam serviços (hospedagem, e-mail, CRM e WhatsApp), sob contrato e com as mesmas garantias
         desta política, ou quando exigido por lei ou autoridade competente.
       </p>
     ),
@@ -133,20 +134,19 @@ const sections = [
 export default function PrivacyPage() {
   return (
     <>
-      <SiteHeader overHero={false} />
-      <main id="main-content" tabIndex={-1} className="bg-cream pt-36 pb-28 outline-none lg:pt-48">
-        <div className="mx-auto grid max-w-[90rem] gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
-          <header className="lg:col-span-4">
-            <p className="eyebrow text-bronze">LGPD · Versão {site.policyVersion}</p>
-            <h1 className="mt-6 font-display text-title font-light">
-              Política de <em className="italic">Privacidade</em>
-            </h1>
-            <p className="mt-6 text-sm text-stone">Atualizada em {site.policyUpdatedAt}.</p>
-            <nav aria-label="Índice da política" className="mt-10 hidden lg:block">
-              <ol className="space-y-2 text-sm text-stone">
+      <SiteHeader />
+      <main id="main-content" tabIndex={-1} className="pt-(--header-h) outline-none">
+        <div className="section shell grid gap-x-16 gap-y-14 lg:grid-cols-[4fr_8fr]">
+          <header className="lg:sticky lg:top-28 lg:self-start">
+            <h1 className="text-title">Política de Privacidade</h1>
+            <p className="mt-5 text-fg-2">
+              Atualizada em {site.policyUpdatedAt}. Versão {site.policyVersion}.
+            </p>
+            <nav aria-label="Índice da política" className="mt-8 hidden lg:block">
+              <ol className="text-caption">
                 {sections.map((s) => (
                   <li key={s.id}>
-                    <a href={`#${s.id}`} className="link-underline pb-0.5 hover:text-ink">
+                    <a href={`#${s.id}`} className="inline-flex min-h-8 items-center text-fg-2 hover:text-fg">
                       {s.title}
                     </a>
                   </li>
@@ -155,17 +155,17 @@ export default function PrivacyPage() {
             </nav>
           </header>
 
-          <div className="max-w-3xl space-y-14 text-base leading-relaxed text-stone lg:col-span-8 [&_a]:text-ink [&_a]:underline [&_a]:underline-offset-4 [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_strong]:font-medium [&_strong]:text-ink [&_ul]:space-y-2">
+          <div className="max-w-[42rem] space-y-12 text-fg-2 [&_a]:text-fg [&_a]:underline [&_a]:underline-offset-4 [&_li]:ml-5 [&_li]:list-disc [&_li]:pl-1 [&_strong]:font-semibold [&_strong]:text-fg [&_ul]:space-y-2">
             {sections.map((s) => (
-              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-t`} className="scroll-mt-28 space-y-4">
-                <h2 id={`${s.id}-t`} className="font-display text-3xl text-ink">
+              <section key={s.id} id={s.id} aria-labelledby={`${s.id}-t`} className="scroll-mt-8 space-y-3">
+                <h2 id={`${s.id}-t`} className="text-headline text-fg">
                   {s.title}
                 </h2>
                 {s.body}
               </section>
             ))}
             <p>
-              <Link href="/">← Voltar para a página inicial</Link>
+              <Link href="/">Voltar para a página inicial</Link>
             </p>
           </div>
         </div>
